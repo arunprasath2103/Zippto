@@ -1,0 +1,9 @@
+# Pinned, cross-platform packages compatible with Streamlit Community Cloud
+duckdb==2.0.1
+pandas==2.3.3
+numpy==2.3.4
+scipy==1.16.2
+statsmodels==0.15.0
+streamlit==1.69.0
+plotly==7.3.0
+google-genai==3.12.0

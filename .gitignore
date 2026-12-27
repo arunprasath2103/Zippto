@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Raw dataset (large; ignored so repo stays lightweight)
+data/raw/*
+!data/raw/.gitkeep
+
+# Keep cleaned DuckDB database (12.8 MB) and processed CSVs for Streamlit Cloud
+!data/zippto_clean.duckdb
+!data/processed/
+!data/processed/*.csv
+!data/processed/.gitkeep
+
+# Ignore any other ad-hoc local DBs/secrets
+.streamlit/secrets.toml
+*.sqlite
+*.sqlite3
+data/*.duckdb.wal
+data/*.tmp
+
+# Caches
+.pytest_cache/
+.ipynb_checkpoints/

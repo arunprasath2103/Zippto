@@ -556,8 +556,8 @@ def run_experiment_readout() -> dict[str, object]:
         f"**DO NOT ROLL OUT blanket free night delivery.** Although the pooled 8-week lift looks attractive "
         f"(**+{freq_res['lift_pct']:.2f}%** night orders/user, p = {fmt_p(freq_res['p_value'])}), "
         f"two critical findings reverse the business decision:",
-        f"1. **Severe novelty decay:** Treatment lift collapses from **+{wk1['lift_pct']:.2f}%** in Week 1 "
-        f"(p = {fmt_p(wk1['p_value'])}) to **+{wk8['lift_pct']:.2f}%** in Week 8 (p = {fmt_p(wk8['p_value'])}, "
+        f"1. **Severe novelty decay:** Treatment lift collapses from **{wk1['lift_pct']:+.2f}%** in Week 1 "
+        f"(p = {fmt_p(wk1['p_value'])}) to **{wk8['lift_pct']:+.2f}%** in Week 8 (p = {fmt_p(wk8['p_value'])}, "
         f"statistically indistinguishable from zero). Linear decay slope: **{decay_reg.slope:.2f} pp/week** "
         f"(R² = {decay_reg.rvalue**2:.2f}, p = {fmt_p(decay_reg.pvalue)}).",
         f"2. **Margin destruction:** Waiving the ₹25 delivery fee lowers **variable CM per night order** by "

@@ -1,0 +1,6 @@
+check,treatment,control,test,statistic,p_value,status
+SRM (50/50 split),"21,098 (50.23%)","20,902 (49.77%)",Chi-Square GoF,0.9147,0.33887923920748797,PASS
+City distribution,4 cities balanced,4 cities balanced,Chi-Square (df=3),2.4062,0.49248947810412347,PASS
+Pre-launch orders / user,3.4076,3.4141,Welch's t-test,-0.2202,0.8256813902954209,PASS
+Pre-launch orders / user (NP),3.4076,3.4141,Mann-Whitney U,221237737.0,0.546675472195314,PASS
+Pre-launch GMV / user (INR),"1,961.78","1,972.91",Welch's t-test,-0.6223,0.5337231001392786,PASS

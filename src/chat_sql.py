@@ -358,6 +358,16 @@ def _summarize_with_gemini(
     return (resp.text or "").strip() or f"Returned {len(df):,} rows from `zippto_clean.duckdb`."
 
 
+def _redact_secrets(msg: str, secret: str | None = None) -> str:
+    """Ensure API key values never leak into UI error captions."""
+    out = msg
+    if secret:
+        out = out.replace(secret, "[REDACTED]")
+    out = re.sub(r"AIza[0-9A-Za-z_\-]{20,}", "[REDACTED]", out)
+    out = re.sub(r"(key=)[^&\s'\"]+", r"\1[REDACTED]", out, flags=re.IGNORECASE)
+    return out
+
+
 def ask_data(
     question: str,
     api_key: str | None = None,
@@ -407,7 +417,7 @@ def ask_data(
                 answer="Unable to generate SQL via Gemini API right now.",
                 df=None,
                 mode="error",
-                error=str(exc),
+                error=_redact_secrets(str(exc), resolved_key),
             )
 
     # No API key: graceful fallback
